@@ -20,7 +20,7 @@ translations = {
         "education_title": "Education",
         "graduated_text": "Graduated 2020-2021",
         "footer_quote": '"Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit."',
-        "output_filename": "CV_Dark_Lorem_Ipsum_EN.pdf",
+        "output_filename": "Resume_Light_Lorem_Ipsum_EN.pdf",
     },
     "id": {
         "lang_code": "id",
@@ -40,7 +40,7 @@ translations = {
         "education_title": "Pendidikan",
         "graduated_text": "Lulus 2020-2021",
         "footer_quote": '"Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae."',
-        "output_filename": "CV_Dark_Lorem_Ipsum_ID.pdf",
+        "output_filename": "Resume_Light_Lorem_Ipsum_ID.pdf",
     },
 }
 
@@ -53,26 +53,27 @@ base_html_template = """
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         @page { size: A4; margin: 0; }
-        html, body { margin: 0; padding: 0; height: 100%; background-color: #0f172a; font-family: 'Inter', sans-serif; }
+        html, body { margin: 0; padding: 0; height: 100%; background-color: #ffffff; font-family: 'Inter', sans-serif; color: #1e293b; }
         .container { display: table; width: 100%; height: 297mm; border-collapse: collapse; }
-        .sidebar { display: table-cell; width: 33%; background-color: #1e293b; padding: 55px 25px; vertical-align: top; height: 100%; }
-        .main-content { display: table-cell; width: 67%; padding: 55px 40px; vertical-align: top; background-color: #0f172a; height: 100%; }
-        a { text-decoration: none; color: inherit; }
-        .name { font-family: 'Inter', sans-serif; font-size: 26pt; font-weight: 800; line-height: 1.1; margin-bottom: 10pt; color: #38bdf8; text-transform: uppercase; letter-spacing: -0.5px; }
-        .job-title { font-size: 10pt; font-weight: 600; color: #94a3b8; letter-spacing: 2px; margin-bottom: 35pt; border-bottom: 2px solid #38bdf8; padding-bottom: 10pt; display: inline-block; text-transform: uppercase; }
-        h2 { font-family: 'Inter', sans-serif; font-size: 13pt; font-weight: 700; text-transform: uppercase; color: #38bdf8; margin-top: 25pt; margin-bottom: 15pt; letter-spacing: 1.5px; }
-        .contact-item { font-size: 8.5pt; margin-bottom: 14pt; color: #cbd5e1; }
-        .contact-label { font-weight: 700; color: #38bdf8; display: block; margin-bottom: 3pt; text-transform: uppercase; font-size: 7.5pt; }
-        .skill-tag { background: #334155; padding: 5pt 9pt; border-radius: 4px; display: inline-block; margin: 2.5pt; font-size: 8.5pt; font-weight: 600; color: #f8fafc; }
-        .summary-box { font-family: 'Lora', serif; font-size: 10.5pt; color: #cbd5e1; text-align: justify; margin-bottom: 25pt; line-height: 1.6; }
-        .highlight { color: #38bdf8; font-weight: 700; font-family: 'Inter', sans-serif; }
+        .sidebar { display: table-cell; width: 33%; background-color: #f1f5f9; padding: 55px 25px; vertical-align: top; height: 100%; border-right: 2px solid #cbd5e1; }
+        .main-content { display: table-cell; width: 67%; padding: 55px 40px; vertical-align: top; background-color: #ffffff; height: 100%; }
+        a { text-decoration: none; color: inherit; display: block; }
+        a:hover { color: #0284c7; }
+        .name { font-family: 'Inter', sans-serif; font-size: 26pt; font-weight: 800; line-height: 1.1; margin-bottom: 10pt; color: #0284c7; text-transform: uppercase; letter-spacing: -0.5px; }
+        .job-title { font-size: 10pt; font-weight: 600; color: #475569; letter-spacing: 2px; margin-bottom: 35pt; border-bottom: 2.5px solid #0284c7; padding-bottom: 10pt; display: inline-block; text-transform: uppercase; }
+        h2 { font-family: 'Inter', sans-serif; font-size: 13pt; font-weight: 700; text-transform: uppercase; color: #0284c7; margin-top: 25pt; margin-bottom: 15pt; letter-spacing: 1.5px; }
+        .contact-item { font-size: 8.5pt; margin-bottom: 14pt; color: #1e293b; }
+        .contact-label { font-weight: 700; color: #0284c7; display: block; margin-bottom: 3pt; text-transform: uppercase; font-size: 7.5pt; }
+        .skill-tag { background: #e2e8f0; border: 1px solid #94a3b8; padding: 5pt 10pt; border-radius: 6px; display: inline-block; margin: 3pt; font-size: 8.5pt; font-weight: 700; color: #0f172a; }
+        .summary-box { font-family: 'Lora', serif; font-size: 10.5pt; color: #334155; text-align: justify; margin-bottom: 25pt; line-height: 1.6; }
+        .highlight { color: #0284c7; font-weight: 700; font-family: 'Inter', sans-serif; }
         .project-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6pt; }
-        .project-name { font-size: 13pt; font-weight: 800; color: #f8fafc; }
-        .project-link { font-size: 9pt; color: #38bdf8; font-weight: 700; text-decoration: underline; }
-        .project-role { font-size: 9.5pt; font-weight: 600; font-style: italic; color: #94a3b8; margin-bottom: 12pt; }
+        .project-name { font-size: 13pt; font-weight: 800; color: #0f172a; }
+        .project-link { font-size: 9pt; color: #0284c7; font-weight: 700; text-decoration: underline; display: inline; }
+        .project-role { font-size: 9.5pt; font-weight: 600; font-style: italic; color: #475569; margin-bottom: 12pt; }
         ul { padding-left: 15pt; margin: 0; }
-        li { font-size: 10pt; margin-bottom: 7pt; color: #cbd5e1; line-height: 1.5; }
-        .footer { margin-top: 50pt; font-size: 9pt; color: #64748b; font-style: italic; text-align: center; border-top: 1px solid #1e293b; padding-top: 20pt; font-family: 'Lora', serif; }
+        li { font-size: 10pt; margin-bottom: 7pt; color: #334155; line-height: 1.5; }
+        .footer { margin-top: 50pt; font-size: 9pt; color: #64748b; font-style: italic; text-align: center; border-top: 2px solid #cbd5e1; padding-top: 20pt; font-family: 'Lora', serif; }
     </style>
 </head>
 <body>
@@ -144,7 +145,7 @@ base_html_template = """
 
             <h2>{{education_title}}</h2>
             <div class="summary-box" style="margin-bottom: 0;">
-                <p><strong style="font-family: 'Inter', sans-serif; color: #f8fafc;">University Name</strong><br><span style="color: #94a3b8; font-style: normal;">{{graduated_text}}</span></p>
+                <p><strong style="font-family: 'Inter', sans-serif; color: #0f172a;">University Name</strong><br><span style="color: #475569; font-style: normal;">{{graduated_text}}</span></p>
             </div>
 
             <div class="footer">
@@ -166,4 +167,4 @@ for lang, data in translations.items():
     print(f"Processing: {filename}...")
     HTML(string=content).write_pdf(filename)
 
-print("Successfully generated 2 CV versions.")
+print("Successfully generated 2 Resume versions.")
